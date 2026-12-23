@@ -276,6 +276,11 @@
     .hero h1{font-size:1.9rem;}
     section{padding:64px 0;}
   }
+  .g-text{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px !important;}
+  .g-more{display:inline-block;color:var(--teal);font-size:.85rem;padding:6px 0;margin-bottom:12px;}
+  .g-author{display:flex;align-items:center;gap:12px;}
+  .g-author img{border-radius:50%;}
+  .g-author .t-name{display:block;}
 </style>
 </head>
 <body>
@@ -436,29 +441,7 @@
       <h2>What our customers say</h2>
       <p id="reviews-summary" style="display:none;"></p>
     </div>
-    <div class="t-grid" id="t-grid">
-      <div class="t-card reveal">
-        <div class="t-quote">"</div>
-        <div class="stars">★★★★★</div>
-        <p class="body">Turned up on time, explained everything clearly and left the place spotless. Couldn't ask for more from an electrician.</p>
-        <div class="t-name">Sarah M.</div>
-        <div class="t-loc">North Brisbane, QLD</div>
-      </div>
-      <div class="t-card reveal">
-        <div class="t-quote">"</div>
-        <div class="stars">★★★★★</div>
-        <p class="body">Had an urgent switchboard issue and they had someone out within the hour. Genuinely great service.</p>
-        <div class="t-name">David R.</div>
-        <div class="t-loc">Sunshine Coast, QLD</div>
-      </div>
-      <div class="t-card reveal">
-        <div class="t-quote">"</div>
-        <div class="stars">★★★★★</div>
-        <p class="body">Fair pricing, no upselling, and the work looks great. This is our go-to electrician from now on.</p>
-        <div class="t-name">Priya K.</div>
-        <div class="t-loc">Gympie, QLD</div>
-      </div>
-    </div>
+    <div class="t-grid" id="t-grid" style="display:none;"></div>
     <p id="reviews-note" style="text-align:center;font-size:.78rem;color:#8a8a88;margin-top:18px;"></p>
     <div style="text-align:center;margin-top:28px;">
       <a id="google-reviews-link" href="https://www.google.com/search?q=wm+electrical+group#ebo=0&mpd=~4325597533287484850/customers/reviews" target="_blank" rel="noopener" class="btn-outline">Read All Reviews on Google</a>
@@ -508,7 +491,6 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 WM Electrical Group PTY LTD. All rights reserved.</span>
-      <span>Site preview — placeholder content</span>
     </div>
   </div>
 </footer>
@@ -521,38 +503,45 @@
   els.forEach(el=>io.observe(el));
 setTimeout(() => { els.forEach(el => el.classList.add('in')); }, 1500);
 
-  // Fetch live Google reviews. If the API isn't configured yet (no env vars set
-  // in Vercel), this fails quietly and the placeholder reviews above stay as-is.
-  fetch('/api/reviews')
-    .then(r => r.json())
-    .then(data => {
-      if (data.error || !data.reviews || data.reviews.length === 0) return;
+  // Live Google reviews, loaded from /api/reviews as the visitor gets near this
+  // section. If they can't load, only the "Read All Reviews on Google" button shows.
+  (function loadReviews(){
+    const section = document.getElementById('testimonials');
+    const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+    const safeUrl = (u) => /^https:\/\//.test(u || '') ? esc(u) : '';
+    const link = (u, inner, cls) => safeUrl(u) ? `<a class="${cls}" href="${safeUrl(u)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
 
+    function render(data) {
+      if (data.error || !data.reviews || !data.reviews.length) return;
       const grid = document.getElementById('t-grid');
-      const summary = document.getElementById('reviews-summary');
-      const note = document.getElementById('reviews-note');
-      const link = document.getElementById('google-reviews-link');
-
-      grid.innerHTML = data.reviews.map(r => `
-        <div class="t-card reveal in">
-          <div class="t-quote">"</div>
-          <div class="stars">${'★'.repeat(Math.round(r.rating))}${'☆'.repeat(5 - Math.round(r.rating))}</div>
-          <p class="body">${r.text ? r.text.replace(/</g,'&lt;') : ''}</p>
-          <div class="t-name">${r.author}</div>
-          <div class="t-loc">${r.relativeTime || ''}</div>
-        </div>
-      `).join('');
-
+      grid.innerHTML = data.reviews.map((r) => {
+        const n = Math.max(0, Math.min(5, Math.round(r.rating || 0)));
+        const photo = safeUrl(r.photo) ? `<img src="${safeUrl(r.photo)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">` : '';
+        return `<div class="t-card">
+          <div class="stars" role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div>
+          <p class="body g-text">${esc(r.text)}</p>
+          ${safeUrl(r.url) ? link(r.url, 'Read on Google Maps', 'g-more') : ''}
+          <div class="g-author">${photo}<div>${link(r.authorUrl, esc(r.author), 't-name')}<div class="t-loc">${esc(r.when)}</div></div></div>
+        </div>`;
+      }).join('');
+      grid.style.display = '';
       if (data.rating && data.totalReviews) {
-        summary.style.display = 'block';
-        summary.style.color = '#B7B7B5';
-        summary.style.marginTop = '10px';
-        summary.textContent = `${data.rating}★ average from ${data.totalReviews} Google reviews`;
+        const summary = document.getElementById('reviews-summary');
+        summary.style.cssText = 'display:block;color:#B7B7B5;margin-top:10px;';
+        summary.textContent = `${Number(data.rating).toFixed(1)}★ average from ${data.totalReviews} Google reviews`;
       }
-      note.textContent = 'Reviews sourced live from Google';
-      if (data.googleUrl) link.href = data.googleUrl;
-    })
-    .catch(() => { /* keep placeholder reviews on any failure */ });
+      document.getElementById('reviews-note').innerHTML = 'Reviews from <span translate="no" style="white-space:nowrap;">Google Maps</span>. Google selects up to 5, sorted by relevance.';
+      if (safeUrl(data.googleUrl)) document.getElementById('google-reviews-link').href = data.googleUrl;
+    }
+
+    const watcher = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      watcher.disconnect();
+      fetch('/api/reviews').then((r) => r.json()).then(render).catch(() => {});
+    }, { rootMargin: '600px' });
+    watcher.observe(section);
+  })();
+
   // Auto-populate "Our Work" gallery: checks images/work/work-1.jpg, work-2.jpg, etc.
   // up to 24. Any that don't exist are simply skipped — no code changes needed,
   // just upload files with these exact names to the images/work folder in GitHub.
@@ -661,6 +650,89 @@ setTimeout(() => { els.forEach(el => el.classList.add('in')); }, 1500);
   });
 </script>
 
+
+<!-- MOBILE MENU START -->
+<style>
+  .hamburger{width:44px;height:44px;padding:11px;margin-right:-11px;}
+  .hamburger span{margin:4px 0;transition:transform .25s,opacity .2s;}
+  .hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .hamburger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+  .hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+  .m-menu{
+    position:fixed;top:78px;left:0;right:0;bottom:0;z-index:49;
+    background:#fff;padding:12px 24px 40px;overflow-y:auto;overscroll-behavior:contain;
+    opacity:0;visibility:hidden;transform:translateY(-10px);
+    transition:opacity .2s,transform .2s,visibility .2s;
+  }
+  .m-menu.open{opacity:1;visibility:visible;transform:none;}
+  .m-menu > a:not(.m-btn),.m-menu summary{
+    display:flex;justify-content:space-between;align-items:center;min-height:56px;
+    font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:600;
+    color:var(--charcoal);border-bottom:1px solid #ECECEA;cursor:pointer;list-style:none;
+  }
+  .m-menu summary::-webkit-details-marker{display:none;}
+  .m-menu summary::after{content:"+";font-size:1.6rem;font-weight:500;color:var(--teal-dark);}
+  .m-menu details[open] summary::after{content:"\2212";}
+  .m-sub{padding:6px 0 10px;border-bottom:1px solid #ECECEA;}
+  .m-sub a{display:flex;align-items:center;min-height:44px;padding-left:14px;border-left:2px solid var(--teal);color:var(--charcoal-2);}
+  .m-btn{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:14px;border-radius:2px;font-weight:600;border:1px solid var(--charcoal);color:var(--charcoal);}
+  .m-btn.main{margin-top:26px;background:var(--charcoal);color:#fff;}
+  body.menu-open{overflow:hidden;}
+  section[id],#contact,.svc-card{scroll-margin-top:96px;}
+  @media (min-width:901px){.m-menu{display:none;}}
+  @media (prefers-reduced-motion:reduce){.m-menu,.hamburger span{transition:none;}}
+</style>
+<nav class="m-menu" id="m-menu" aria-label="Mobile menu">
+  <a href="#about">About</a>
+  <details>
+    <summary>Services</summary>
+    <div class="m-sub">
+      <a href="#residential-electrical">Residential Electrical</a>
+      <a href="#commercial-electrical">Commercial Electrical</a>
+      <a href="#switchboard-upgrades">Switchboard Upgrades</a>
+      <a href="#safety-inspections">Safety Inspections</a>
+      <a href="#data-network-cabling">Data &amp; Network Cabling</a>
+      <a href="#emergency-callouts">Emergency Callouts</a>
+      <a href="#new-solar-battery-install">Solar &amp; Battery</a>
+      <a href="#new-builds-renovations">New Builds &amp; Renovations</a>
+    </div>
+  </details>
+  <a href="#gallery">Our Work</a>
+  <a href="#testimonials">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a class="m-btn main" href="https://book.servicem8.com/request_booking?uuid=e17eaf39-5cc1-4b2c-a133-2309fe6c07cb" target="_blank" rel="noopener">Book Online</a>
+  <a class="m-btn" href="tel:0421606446">Call 0421 606 446</a>
+</nav>
+<script>
+(function () {
+  var btn = document.querySelector('.hamburger');
+  var menu = document.getElementById('m-menu');
+  if (!btn || !menu) return;
+
+  // Give each service card an address, e.g. "Switchboard Upgrades" -> #switchboard-upgrades
+  document.querySelectorAll('.svc-card').forEach(function (card) {
+    var h = card.querySelector('h3');
+    if (h && !card.id) card.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  });
+
+  function setOpen(open) {
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  }
+  btn.setAttribute('aria-controls', 'm-menu');
+  setOpen(false);
+
+  btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); btn.focus(); }
+  });
+  window.matchMedia('(min-width:901px)').addEventListener('change', function (e) { if (e.matches) setOpen(false); });
+})();
+</script>
+<!-- MOBILE MENU END -->
 
 </body>
 </html>
