@@ -23,6 +23,7 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)}.hero p.lead{font-size:1.1rem;color:#d6d6d
 .inc{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}.inc h3{font-size:1.08rem;margin-bottom:5px}.inc p{color:#5d5d5b}
 .warn{background:#fff3d6;border-radius:2px;padding:18px 22px;font-weight:600;margin-top:40px}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pics img{width:100%;height:300px;object-fit:cover;border-radius:2px;display:block}
+@media(min-width:641px){.pics.four{grid-template-columns:1fr 1fr}.pics.four img{height:400px}}
 .pics img[src*="job-4."]{object-position:bottom}
 .extra{background:#dff1ef}.extra p{max-width:720px;font-size:1.05rem}.extra p+p{margin-top:12px;font-weight:600}.extra h2{margin-bottom:16px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;list-style:none;counter-reset:s}.steps li{counter-increment:s}.steps li::before{content:counter(s);display:block;font:700 2.2rem/1 'Space Grotesk',sans-serif;color:var(--teal-dark);margin-bottom:12px}.steps h3{margin-bottom:5px}.steps p{color:#5d5d5b}
