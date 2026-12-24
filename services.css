@@ -43,9 +43,9 @@ footer{background:#1f1f1f;color:#bdbdba;padding:52px 0 32px;font-size:.92rem}.fg
 .hero+.sec::before{content:"";display:block;height:200px;margin-bottom:36px;background:linear-gradient(to bottom,#2B2B2B 0%,#2c3130 12%,#344543 27%,#4a6f6c 45%,#7fa9a5 62%,#b9d5d2 77%,#e2edeb 90%,#fff 100%)}
 .sec.grey{background:linear-gradient(to bottom,#fff 0%,#EFF3F2 24%,#EFF3F2 76%,#fff 100%)}
 .extra{background:linear-gradient(to bottom,#fff 0%,#d9eeec 26%,#d9eeec 74%,#fff 100%);padding:110px 0}
-.cta{padding:110px 0 160px;background:linear-gradient(to bottom,#fff 0%,#E9F5F3 45%,#D3EAE7 100%)}.cta .btn.w{background:var(--teal);color:#1d2625}
-footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 64' preserveAspectRatio='none'%3E%3Cpolygon points='0,64 120,10 240,64 360,20 480,64 600,10 720,64 840,20 960,64 1080,10 1180,64' fill='%231f1f1f'/%3E%3Cpolyline points='0,64 120,10 240,64 360,20 480,64 600,10 720,64 840,20 960,64 1080,10 1180,64' fill='none' stroke='%234FB3AC' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
-@media(max-width:900px){.hero+.sec::before{height:150px;margin-bottom:20px}.cta{padding:72px 0 120px}footer::before{height:44px}.extra{padding:90px 0}}
+.cta{padding:110px 0 96px;background:linear-gradient(to bottom,#fff 0%,#E9F5F3 45%,#D3EAE7 100%)}.cta .btn.w{background:var(--teal);color:#1d2625}
+footer{border-top:3px solid var(--teal)}
+@media(max-width:900px){.hero+.sec::before{height:150px;margin-bottom:20px}.cta{padding:72px 0 64px}.extra{padding:90px 0}}
 /* end Flow */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 

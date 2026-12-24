@@ -331,10 +331,9 @@
   .testimonials #google-reviews-link:hover{background:var(--teal-dark);color:#fff;}
   .testimonials .section-head{margin-bottom:20px;}
   .testimonials #reviews-note:empty{display:none;}
-  .cta-band{background:linear-gradient(to bottom,#E4F2F0 0%,#D3EAE7 100%);padding:48px 0 150px;}
+  .cta-band{background:linear-gradient(to bottom,#E4F2F0 0%,#D3EAE7 100%);padding:48px 0 84px;}
   .cta-band,.cta-band h2,.cta-band p{color:var(--charcoal) !important;}
-  footer{position:relative;}
-  footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 64' preserveAspectRatio='none'%3E%3Cpolygon points='0,64 120,10 240,64 360,20 480,64 600,10 720,64 840,20 960,64 1080,10 1180,64' fill='%23232323'/%3E%3Cpolyline points='0,64 120,10 240,64 360,20 480,64 600,10 720,64 840,20 960,64 1080,10 1180,64' fill='none' stroke='%234FB3AC' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;}
+  footer{border-top:3px solid var(--teal);}
   @media (max-width:900px){
     .strip{padding:28px 0 8px;}
     .about .about-visual img{
@@ -343,8 +342,7 @@
     .about{padding-bottom:16px;}
     .services::before{height:170px;margin-bottom:16px;}
     .testimonials{padding:48px 0 28px;}
-    .cta-band{padding:36px 0 120px;}
-    footer::before{height:44px;}
+    .cta-band{padding:36px 0 64px;}
   }
   @media (min-width:561px) and (max-width:900px){.hero-image{height:66vw !important;min-height:0 !important;}.hero-image img.bg{object-position:50% 14%;}.about .about-visual{aspect-ratio:1.25;}.about .about-visual img{object-position:50% 72%;}}
   /* end Flow */
