@@ -307,8 +307,9 @@
   /* Flow: soft joins between sections */
   .hero{padding-top:0 !important;}
   .hero-image img.bg{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);}
-  .strip{background:var(--charcoal);border-bottom:0;padding:40px 0 24px;}
+  .strip{background:var(--charcoal);border-bottom:0;padding:12px 0 24px;}
   .strip-item,.strip-item a{color:#D0D0CD;}
+  .strip::before{content:"";display:block;height:1px;max-width:1132px;margin:0 auto 36px;width:calc(100% - 48px);background:linear-gradient(to right,transparent,var(--teal) 25%,var(--teal) 75%,transparent);}
   .about .about-visual::after{content:none;}
   .about .about-visual img{
     -webkit-mask-image:linear-gradient(to right,#000 65%,transparent 95%),linear-gradient(to bottom,transparent 0%,#000 26%,#000 84%,transparent 100%);
@@ -335,7 +336,7 @@
   .cta-band,.cta-band h2,.cta-band p{color:var(--charcoal) !important;}
   footer{border-top:3px solid var(--teal);}
   @media (max-width:900px){
-    .strip{padding:28px 0 8px;}
+    .strip{padding:12px 0 8px;}
     .about .about-visual img{
       -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 74%,transparent 100%);
       mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 74%,transparent 100%);}
@@ -389,9 +390,6 @@
     </div>
     </div>
   </div>
-  <svg class="divider" viewBox="0 0 1180 64" preserveAspectRatio="none">
-    <polyline points="0,64 120,10 240,64 360,20 480,64 600,10 720,64 840,20 960,64 1080,10 1180,64" fill="none" stroke="#4FB3AC" stroke-width="2" opacity="0.5"/>
-  </svg>
 </section>
 
 <div class="strip">
