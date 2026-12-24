@@ -281,6 +281,9 @@
   .g-author{display:flex;align-items:center;gap:12px;}
   .g-author img{border-radius:50%;}
   .g-author .t-name{display:block;}
+  .svc-card{position:relative;}
+  .card-link::after{content:"";position:absolute;inset:0;}
+  .card-link:focus-visible::after{outline:3px solid var(--teal);}
 </style>
 </head>
 <body>
@@ -366,42 +369,42 @@
     <div class="svc-grid">
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 22V12h6v10M3 10l9-7 9 7"/></svg></div>
-        <h3>Residential Electrical</h3>
+        <h3><a class="card-link" href="/residential-electrical">Residential Electrical</a></h3>
         <p>Rewiring, lighting, power points and repairs for homes of any age — done safely and to code.</p>
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M6 21V7l6-4 6 4v14M9 9h1M14 9h1M9 13h1M14 13h1"/></svg></div>
-        <h3>Commercial Electrical</h3>
+        <h3><a class="card-link" href="/commercial-electrical">Commercial Electrical</a></h3>
         <p>Fit-outs, maintenance contracts and compliance work for offices, retail and industrial sites.</p>
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M9 7h6M9 11h6M9 15h6"/></svg></div>
-        <h3>Switchboard Upgrades</h3>
+        <h3><a class="card-link" href="/switchboard-upgrades">Switchboard Upgrades</a></h3>
         <p>Modern, safety-switch protected switchboards that meet current Australian standards.</p>
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="11" r="2.4"/></svg></div>
-        <h3>Safety Inspections</h3>
-        <p>Thorough electrical safety checks for peace of mind — required for sales, leases and insurance.</p>
+        <h3><a class="card-link" href="/safety-inspections">Safety Inspections</a></h3>
+        <p>Thorough electrical safety checks for peace of mind, whether you’re buying, selling, renting or staying put.</p>
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h.01M8 14h.01M12 10h4M12 14h4"/></svg></div>
-        <h3>Data &amp; Network Cabling</h3>
+        <h3><a class="card-link" href="/data-network-cabling">Data &amp; Network Cabling</a></h3>
         <p>Structured cabling for offices and homes, built for reliable networks and future-proofing.</p>
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
-        <h3>Emergency Callouts</h3>
+        <h3><a class="card-link" href="/emergency-callouts">Emergency Callouts</a></h3>
         <p>Fast response for power outages, faults and urgent repairs — day or night.</p>
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
-        <h3>New Solar/Battery Install</h3>
+        <h3><a class="card-link" href="/solar-battery">New Solar/Battery Install</a></h3>
         <p>Installing new renewable energy for partial or full home backup. Supply power, independent from the grid.</p>
       </div>
       <div class="svc-card reveal">
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div>
-        <h3>New Builds, Renovations</h3>
+        <h3><a class="card-link" href="/new-builds-renovations">New Builds, Renovations</a></h3>
         <p>Whether you're building a new home, shed, tiny home, factory or other build, we'll have curated designs, perfect for your needs.</p>
       </div>
     </div>
@@ -478,9 +481,9 @@
       </div>
       <div class="foot-col">
         <h4>Services</h4>
-        <a href="#services">Residential</a>
-        <a href="#services">Commercial</a>
-        <a href="#services">Emergency Callouts</a>
+        <a href="/residential-electrical">Residential</a>
+        <a href="/commercial-electrical">Commercial</a>
+        <a href="/emergency-callouts">Emergency Callouts</a>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
@@ -687,14 +690,14 @@ setTimeout(() => { els.forEach(el => el.classList.add('in')); }, 1500);
   <details>
     <summary>Services</summary>
     <div class="m-sub">
-      <a href="#residential-electrical">Residential Electrical</a>
-      <a href="#commercial-electrical">Commercial Electrical</a>
-      <a href="#switchboard-upgrades">Switchboard Upgrades</a>
-      <a href="#safety-inspections">Safety Inspections</a>
-      <a href="#data-network-cabling">Data &amp; Network Cabling</a>
-      <a href="#emergency-callouts">Emergency Callouts</a>
-      <a href="#new-solar-battery-install">Solar &amp; Battery</a>
-      <a href="#new-builds-renovations">New Builds &amp; Renovations</a>
+      <a href="/residential-electrical">Residential Electrical</a>
+      <a href="/commercial-electrical">Commercial Electrical</a>
+      <a href="/switchboard-upgrades">Switchboard Upgrades</a>
+      <a href="/safety-inspections">Safety Inspections</a>
+      <a href="/data-network-cabling">Data &amp; Network Cabling</a>
+      <a href="/emergency-callouts">Emergency Callouts</a>
+      <a href="/solar-battery">Solar &amp; Battery</a>
+      <a href="/new-builds-renovations">New Builds &amp; Renovations</a>
     </div>
   </details>
   <a href="#gallery">Our Work</a>
