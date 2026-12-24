@@ -304,6 +304,34 @@
     .about .about-grid > .reveal:last-child{grid-column:1;}
   }
   /* end About */
+  /* Flow: soft joins between sections */
+  .hero{padding-top:0 !important;}
+  .hero-image img.bg{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);}
+  .strip{background:var(--charcoal);border-bottom:0;padding:40px 0 24px;}
+  .strip-item,.strip-item a{color:#D0D0CD;}
+  .about .about-visual::after{content:none;}
+  .about .about-visual img{
+    -webkit-mask-image:linear-gradient(to right,#000 65%,transparent 95%),linear-gradient(to bottom,transparent 0%,#000 26%,#000 84%,transparent 100%);
+    mask-image:linear-gradient(to right,#000 65%,transparent 95%),linear-gradient(to bottom,transparent 0%,#000 26%,#000 84%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect;}
+  .about{padding-bottom:40px;}
+  .services{background:linear-gradient(to bottom,var(--offwhite) 0%,var(--offwhite) 70%,#fff 100%);padding-top:0;}
+  .services::before{content:"";display:block;height:240px;margin-bottom:28px;background:linear-gradient(to bottom,#2B2B2B 0%,#2c3130 12%,#344543 27%,#4a6f6c 45%,#7fa9a5 62%,#b9d5d2 77%,#e2edeb 90%,var(--offwhite) 100%);}
+  .gallery{padding-bottom:40px;}
+  .testimonials{padding-top:0;padding-bottom:56px;}
+  .testimonials::before{content:"";display:block;height:240px;margin-bottom:28px;background:linear-gradient(to bottom,#fff 0%,#e2edeb 10%,#b9d5d2 23%,#7fa9a5 38%,#4a6f6c 55%,#344543 73%,#2c3130 88%,#2B2B2B 100%);}
+  .cta-band{padding:150px 0;background:linear-gradient(to bottom,#2B2B2B 0%,#2f4a48 14%,#3f8781 27%,var(--teal) 38%,var(--teal) 63%,#3f8781 74%,#2c4745 87%,#232323 100%);}
+  .cta-band,.cta-band h2,.cta-band p{color:#1b2423 !important;}
+  @media (max-width:900px){
+    .strip{padding:28px 0 8px;}
+    .about .about-visual img{
+      -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 74%,transparent 100%);
+      mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 74%,transparent 100%);}
+    .about{padding-bottom:16px;}
+    .services::before,.testimonials::before{height:170px;margin-bottom:16px;}
+    .cta-band{padding:130px 0;}
+  }
+  /* end Flow */
 </style>
 </head>
 <body>

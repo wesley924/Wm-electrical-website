@@ -35,6 +35,17 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)}.hero p.lead{font-size:1.1rem;color:#d6d6d
 footer{background:#1f1f1f;color:#bdbdba;padding:52px 0 32px;font-size:.92rem}.fg{display:grid;grid-template-columns:1.2fr 1.6fr 1fr;gap:40px}footer h2{color:#fff;font-size:1rem;margin-bottom:12px}.fs{columns:2}footer .fg a{display:block;padding:6px 0}footer a:hover{color:var(--teal)}.fb{border-top:1px solid #3a3a3a;margin-top:34px;padding-top:22px;font-size:.85rem}
 @media(max-width:900px){nav.links{display:none}.hamburger{display:block}.hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:40px;padding-bottom:44px}.hero .pic{height:290px}.two{grid-template-columns:1fr;gap:52px}.sec{padding:56px 0}.fg{grid-template-columns:1fr}}
 @media(max-width:640px){.inc,.steps,.rel{grid-template-columns:1fr}.steps{gap:26px}.pics{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px;scroll-padding:0 24px}.pics img{scroll-snap-align:start;height:280px}.acts .btn{flex:1 1 100%}}
+/* Flow: soft joins between sections */
+.hero{position:relative;overflow:hidden}
+@media(min-width:901px){.hero:not(.solo) .wrap{min-height:560px}.hero .txt{position:relative;z-index:1}.hero .pic{position:absolute;right:0;top:0;width:52%;height:100%;border-radius:0;-webkit-mask-image:linear-gradient(to left,#000 58%,transparent 100%),linear-gradient(to bottom,#000 74%,transparent 100%);mask-image:linear-gradient(to left,#000 58%,transparent 100%),linear-gradient(to bottom,#000 74%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}.hero:not(.solo) .txt{max-width:560px}}
+@media(max-width:900px){.hero .pic{width:calc(100% + 48px);margin:0 -24px;height:340px;border-radius:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 20%,#000 76%,transparent 100%)}.hero:not(.solo) .wrap{padding-bottom:0;gap:8px}}
+.hero+.sec{padding-top:0}
+.hero+.sec::before{content:"";display:block;height:200px;margin-bottom:36px;background:linear-gradient(to bottom,#2B2B2B 0%,#2c3130 12%,#344543 27%,#4a6f6c 45%,#7fa9a5 62%,#b9d5d2 77%,#e2edeb 90%,#fff 100%)}
+.sec.grey{background:linear-gradient(to bottom,#fff 0%,#EFF3F2 24%,#EFF3F2 76%,#fff 100%)}
+.extra{background:linear-gradient(to bottom,#fff 0%,#d9eeec 26%,#d9eeec 74%,#fff 100%);padding:110px 0}
+.cta{padding:190px 0 160px;background:linear-gradient(to bottom,#fff 0%,#e2f1ef 9%,#a9d9d5 21%,var(--teal) 36%,var(--teal) 64%,#3f8781 75%,#294341 88%,#1f1f1f 100%)}
+@media(max-width:900px){.hero+.sec::before{height:150px;margin-bottom:20px}.cta{padding:150px 0 140px}.extra{padding:90px 0}}
+/* end Flow */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
   .hamburger{width:44px;height:44px;padding:11px;margin-right:-11px;}
