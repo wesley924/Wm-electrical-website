@@ -346,25 +346,45 @@
     .cta-band{padding:36px 0 64px;}
   }
   @media (min-width:561px) and (max-width:900px){.hero-image{height:66vw !important;min-height:0 !important;}.hero-image img.bg{object-position:50% 14%;}.about .about-visual{aspect-ratio:1.25;}.about .about-visual img{object-position:50% 72%;}}
-  /* Service cards: photo reveal on hover, or as they pass mid-screen on touch */
-  .svc-card{overflow:hidden;isolation:isolate;}
-  .svc-card .card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transform:scale(1.08);transition:opacity .55s ease,transform 1.2s ease;}
-  .svc-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(31,31,31,.88) 0%,rgba(31,31,31,.74) 55%,rgba(31,31,31,.42) 100%);opacity:0;transition:opacity .55s ease;}
-  .svc-card h3,.svc-card p,.svc-icon,.svc-icon svg{transition:color .45s ease,border-color .45s ease,stroke .45s ease;}
-  .svc-card.lit .card-bg,.svc-card:focus-within .card-bg{opacity:1;transform:none;}
-  .svc-card.lit::before,.svc-card:focus-within::before{opacity:1;}
-  .svc-card.lit,.svc-card:focus-within{border-color:var(--teal);}
-  .svc-card.lit h3,.svc-card:focus-within h3{color:#fff;}
-  .svc-card.lit p,.svc-card:focus-within p{color:#E2E2DF;}
-  .svc-card.lit .svc-icon svg,.svc-card:focus-within .svc-icon svg{stroke:#fff;}
+  /* Service cards: come alive on hover, or one at a time as you scroll past */
+  .svc-card{overflow:hidden;isolation:isolate;translate:0 0;transition:translate .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease,border-color .4s ease;}
+  .svc-card:hover{transform:none;}
+  .js .svc-card.reveal{transition:opacity .7s ease,transform .7s ease,translate .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease,border-color .4s ease;}
+  .svc-card .card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;scale:1.06;transition:opacity .55s ease;}
+  .svc-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .55s ease;background:radial-gradient(260px circle at var(--x,82%) var(--y,12%),rgba(79,179,172,.38),transparent 70%),linear-gradient(to top,rgba(31,31,31,.88) 0%,rgba(31,31,31,.74) 55%,rgba(31,31,31,.42) 100%);}
+  .svc-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+  .svc-card h3,.svc-card p{transition:color .45s ease;}
+  .svc-icon{transition:rotate .7s cubic-bezier(.2,.8,.2,1),background-color .45s ease;}
+  .svc-icon svg{transition:rotate .7s cubic-bezier(.2,.8,.2,1),stroke .45s ease;}
+  .card-go{position:absolute;top:26px;right:26px;font-size:1.4rem;line-height:1;color:#fff;opacity:0;translate:-14px 0;transition:opacity .4s ease .1s,translate .5s cubic-bezier(.2,.8,.2,1) .1s;}
+  .svc-card.lit,.svc-card:has(a:focus-visible){border-color:var(--teal);translate:0 -6px;box-shadow:0 18px 36px rgba(31,60,57,.20);}
+  .svc-card.lit .card-bg,.svc-card:has(a:focus-visible) .card-bg{opacity:1;animation:card-drift 9s ease-in-out infinite alternate;}
+  .svc-card.lit::before,.svc-card:has(a:focus-visible)::before{opacity:1;}
+  .svc-card.lit::after,.svc-card:has(a:focus-visible)::after{transform:scaleX(1);}
+  .svc-card.lit h3,.svc-card:has(a:focus-visible) h3{color:#fff;}
+  .svc-card.lit p,.svc-card:has(a:focus-visible) p{color:#E2E2DF;}
+  .svc-card.lit .svc-icon,.svc-card:has(a:focus-visible) .svc-icon{rotate:90deg;background-color:rgba(79,179,172,.28);}
+  .svc-card.lit .svc-icon svg,.svc-card:has(a:focus-visible) .svc-icon svg{rotate:-90deg;stroke:#fff;}
+  .svc-card.lit .svc-icon svg *,.svc-card:has(a:focus-visible) .svc-icon svg *{stroke-dasharray:1;animation:icon-draw .9s ease .15s both;}
+  .svc-card.lit .card-go,.svc-card:has(a:focus-visible) .card-go{opacity:1;translate:0 0;}
   @media (hover:hover){
-    .svc-card:hover .card-bg{opacity:1;transform:none;}
+    .svc-card:hover{border-color:var(--teal);translate:0 -6px;box-shadow:0 18px 36px rgba(31,60,57,.20);}
+    .svc-card:hover .card-bg{opacity:1;animation:card-drift 9s ease-in-out infinite alternate;}
     .svc-card:hover::before{opacity:1;}
+    .svc-card:hover::after{transform:scaleX(1);}
     .svc-card:hover h3{color:#fff;}
     .svc-card:hover p{color:#E2E2DF;}
-    .svc-card:hover .svc-icon svg{stroke:#fff;}
+    .svc-card:hover .svc-icon{rotate:90deg;background-color:rgba(79,179,172,.28);}
+    .svc-card:hover .svc-icon svg{rotate:-90deg;stroke:#fff;}
+    .svc-card:hover .svc-icon svg *{stroke-dasharray:1;animation:icon-draw .9s ease .15s both;}
+    .svc-card:hover .card-go{opacity:1;translate:0 0;}
   }
-  @media (prefers-reduced-motion:reduce){.svc-card .card-bg{transform:none;transition:opacity .2s;}}
+  @keyframes card-drift{from{scale:1.06;translate:0 0;}to{scale:1.17;translate:-2.5% -2%;}}
+  @keyframes icon-draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion:reduce){
+    .svc-card,.svc-card *,.svc-card::before,.svc-card::after{animation:none !important;transition-duration:.01s !important;translate:none !important;}
+    .svc-icon,.svc-icon svg{rotate:none !important;}
+  }
   /* end Flow */
 </style>
 </head>
@@ -741,13 +761,51 @@ setTimeout(() => { els.forEach(el => el.classList.add('in')); }, 1500);
 
 
 <script>
-// Touch screens have no cursor, so service cards light up as they pass mid-screen
+// Service cards: one lights up at a time as you scroll past; a cursor takes over when there is one
 (function () {
-  if (!('IntersectionObserver' in window) || window.matchMedia('(hover:hover)').matches) return;
-  var mid = new IntersectionObserver(function (items) {
-    items.forEach(function (i) { i.target.classList.toggle('lit', i.isIntersecting); });
-  }, { rootMargin: '-48% 0px -48% 0px' });
-  document.querySelectorAll('.svc-card').forEach(function (c) { mid.observe(c); });
+  var grid = document.querySelector('.svc-grid');
+  if (!grid) return;
+  var cards = [].slice.call(grid.querySelectorAll('.svc-card')), hovering = false, queued = false, current = null;
+
+  cards.forEach(function (c) {
+    c.querySelectorAll('.svc-icon svg *').forEach(function (p) { p.setAttribute('pathLength', '1'); });
+    var go = document.createElement('span');
+    go.className = 'card-go'; go.setAttribute('aria-hidden', 'true'); go.textContent = '→';
+    c.appendChild(go);
+  });
+
+  function light(card) {
+    if (card === current) return;
+    if (current) current.classList.remove('lit');
+    if (card) card.classList.add('lit');
+    current = card;
+  }
+  function update() {
+    queued = false;
+    if (hovering) return light(null);
+    var line = window.innerHeight * 0.52, box = grid.getBoundingClientRect();
+    if (line < box.top || line > box.bottom) return light(null);
+    // find the row crossing the line, then go left to right within that row
+    var tops = cards.map(function (c) { return c.offsetTop; }), y = line - box.top + tops[0], rowTop = tops[0];
+    tops.forEach(function (t) { if (t <= y) rowTop = Math.max(rowTop, t); });
+    var row = cards.filter(function (c, i) { return tops[i] === rowTop; });
+    var part = (y - rowTop) / (row[0].offsetHeight + 28);
+    light(row[Math.max(0, Math.min(row.length - 1, Math.floor(part * row.length)))]);
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  grid.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') { hovering = true; queue(); } });
+  grid.addEventListener('pointerleave', function () { hovering = false; });
+  grid.addEventListener('pointermove', function (e) {
+    var c = e.pointerType === 'mouse' && e.target.closest('.svc-card');
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--x', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  });
+  queue();
 })();
 </script>
 <!-- MOBILE MENU START -->
