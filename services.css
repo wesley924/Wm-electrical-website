@@ -24,6 +24,7 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)}.hero p.lead{font-size:1.1rem;color:#d6d6d
 .warn{background:#fff3d6;border-radius:2px;padding:18px 22px;font-weight:600;margin-top:40px}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pics img{width:100%;height:300px;object-fit:cover;border-radius:2px;display:block}
 @media(min-width:641px){.pics.four{grid-template-columns:1fr 1fr}.pics.four img{height:400px}}
+.pics img[src*="commercial-lift"]{object-position:50% 25%}
 .pics img[src*="kitchen"]{object-position:50% 22%}
 .pics img[src*="job-4."]{object-position:bottom}
 .extra{background:#dff1ef}.extra p{max-width:720px;font-size:1.05rem}.extra p+p{margin-top:12px;font-weight:600}.extra h2{margin-bottom:16px}
