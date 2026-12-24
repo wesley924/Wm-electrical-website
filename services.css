@@ -23,7 +23,7 @@ h1{font-size:clamp(2.1rem,5vw,3.3rem)}.hero p.lead{font-size:1.1rem;color:#d6d6d
 .inc{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}.inc h3{font-size:1.08rem;margin-bottom:5px}.inc p{color:#5d5d5b}
 .warn{background:#fff3d6;border-radius:2px;padding:18px 22px;font-weight:600;margin-top:40px}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pics img{width:100%;height:300px;object-fit:cover;border-radius:2px;display:block}
-@media(min-width:641px){.pics.four{grid-template-columns:1fr 1fr}.pics.four img{height:400px}}
+@media(min-width:641px){.pics.four{grid-template-columns:1fr 1fr}.pics.four img{height:400px}.pics.five img:first-child{grid-column:span 2}.pics.five img{height:360px}}
 .pics img[src*="commercial-lift"]{object-position:50% 25%}
 .pics img[src*="kitchen"]{object-position:50% 22%}
 .pics img[src*="job-4."]{object-position:bottom}
