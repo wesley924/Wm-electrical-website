@@ -318,18 +318,33 @@
   .services{background:linear-gradient(to bottom,var(--offwhite) 0%,var(--offwhite) 70%,#fff 100%);padding-top:0;}
   .services::before{content:"";display:block;height:240px;margin-bottom:28px;background:linear-gradient(to bottom,#2B2B2B 0%,#2c3130 12%,#344543 27%,#4a6f6c 45%,#7fa9a5 62%,#b9d5d2 77%,#e2edeb 90%,var(--offwhite) 100%);}
   .gallery{padding-bottom:40px;}
-  .testimonials{padding-top:0;padding-bottom:56px;}
-  .testimonials::before{content:"";display:block;height:240px;margin-bottom:28px;background:linear-gradient(to bottom,#fff 0%,#e2edeb 10%,#b9d5d2 23%,#7fa9a5 38%,#4a6f6c 55%,#344543 73%,#2c3130 88%,#2B2B2B 100%);}
-  .cta-band{padding:150px 0;background:linear-gradient(to bottom,#2B2B2B 0%,#2f4a48 14%,#3f8781 27%,var(--teal) 38%,var(--teal) 63%,#3f8781 74%,#2c4745 87%,#232323 100%);}
-  .cta-band,.cta-band h2,.cta-band p{color:#1b2423 !important;}
+  .testimonials{background:linear-gradient(to bottom,#fff 0%,#F3F9F8 45%,#E4F2F0 100%);color:var(--charcoal);padding:72px 0 40px;}
+  .testimonials .section-head p.eyebrow{color:var(--teal-dark);}
+  .testimonials .section-head p:not(.eyebrow),.testimonials #reviews-note{color:#5d5d5b !important;}
+  .testimonials .t-card{background:#fff;border:1px solid #DCEAE8;color:var(--charcoal);}
+  .testimonials .t-card .body{color:#444;}
+  .testimonials .t-card .t-name{color:var(--charcoal);}
+  .testimonials .t-card .t-loc{color:#6B6B69;}
+  .testimonials .g-more{color:var(--teal-dark);}
+  .testimonials .stars{color:var(--teal-dark);}
+  .testimonials #google-reviews-link{color:var(--charcoal);border-color:var(--teal-dark);background:#fff;}
+  .testimonials #google-reviews-link:hover{background:var(--teal-dark);color:#fff;}
+  .testimonials .section-head{margin-bottom:20px;}
+  .testimonials #reviews-note:empty{display:none;}
+  .cta-band{background:linear-gradient(to bottom,#E4F2F0 0%,#D3EAE7 100%);padding:48px 0 150px;}
+  .cta-band,.cta-band h2,.cta-band p{color:var(--charcoal) !important;}
+  footer{position:relative;}
+  footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1180 64' preserveAspectRatio='none'%3E%3Cpolygon points='0,64 120,10 240,64 360,20 480,64 600,10 720,64 840,20 960,64 1080,10 1180,64' fill='%23232323'/%3E%3Cpolyline points='0,64 120,10 240,64 360,20 480,64 600,10 720,64 840,20 960,64 1080,10 1180,64' fill='none' stroke='%234FB3AC' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;}
   @media (max-width:900px){
     .strip{padding:28px 0 8px;}
     .about .about-visual img{
       -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 74%,transparent 100%);
       mask-image:linear-gradient(to bottom,transparent 0%,#000 26%,#000 74%,transparent 100%);}
     .about{padding-bottom:16px;}
-    .services::before,.testimonials::before{height:170px;margin-bottom:16px;}
-    .cta-band{padding:130px 0;}
+    .services::before{height:170px;margin-bottom:16px;}
+    .testimonials{padding:48px 0 28px;}
+    .cta-band{padding:36px 0 120px;}
+    footer::before{height:44px;}
   }
   /* end Flow */
 </style>
@@ -494,7 +509,7 @@
     </div>
     <div class="t-grid" id="t-grid" style="display:none;"></div>
     <p id="reviews-note" style="text-align:center;font-size:.78rem;color:#8a8a88;margin-top:18px;"></p>
-    <div style="text-align:center;margin-top:28px;">
+    <div style="margin-top:24px;">
       <a id="google-reviews-link" href="https://www.google.com/maps/place/?q=place_id:ChIJ3Sh0hfbMESsRkPIt4oFOUM4" target="_blank" rel="noopener" class="btn-outline">Read All Reviews on Google</a>
     </div>
   </div>
@@ -507,7 +522,7 @@
       <p>Get a free, no-obligation quote from a licensed local electrician.</p>
     </div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;">
-      <a href="https://book.servicem8.com/request_booking?uuid=e17eaf39-5cc1-4b2c-a133-2309fe6c07cb" target="_blank" rel="noopener" class="btn" style="background:#fff;color:var(--teal-dark);">Book Online</a>
+      <a href="https://book.servicem8.com/request_booking?uuid=e17eaf39-5cc1-4b2c-a133-2309fe6c07cb" target="_blank" rel="noopener" class="btn" style="background:var(--teal);color:#1b2423;">Book Online</a>
       <a href="tel:0421606446" class="btn" style="background:var(--charcoal);color:#fff;">Call 0421 606 446</a>
     </div>
   </div>
@@ -578,7 +593,7 @@ setTimeout(() => { els.forEach(el => el.classList.add('in')); }, 1500);
       grid.style.display = '';
       if (data.rating && data.totalReviews) {
         const summary = document.getElementById('reviews-summary');
-        summary.style.cssText = 'display:block;color:#B7B7B5;margin-top:10px;';
+        summary.style.cssText = 'display:block;color:#5d5d5b;margin-top:10px;';
         summary.textContent = `${Number(data.rating).toFixed(1)}★ average from ${data.totalReviews} Google reviews`;
       }
       document.getElementById('reviews-note').innerHTML = 'Reviews from <span translate="no" style="white-space:nowrap;">Google Maps</span>. Google selects up to 5, sorted by relevance.';
